@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLACK OLIVE GADGETS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            850: '#1e293b',
+                            950: '#0f172a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Smooth transitions for a premium dark-mode transition feel */
+        * {
+            transition-property: background-color, border-color, text-color, fill, stroke, box-shadow;
+            transition-duration: 250ms;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Remove arrows/spinners from number inputs */
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+        
+        /* Status Badge Colors - Light Mode vs Dark Mode */
+        .status-Completed { background-color: #d1fae5; color: #065f46; }
+        .dark .status-Completed { background-color: #064e3b; color: #a7f3d0; }
+        
+        .status-Pending { background-color: #fef3c7; color: #92400e; }
+        .dark .status-Pending { background-color: #78350f; color: #fde68a; }
+        
+        .status-Failed { background-color: #fee2e2; color: #991b1b; }
+        .dark .status-Failed { background-color: #7f1d1d; color: #fecaca; }
+        
+        /* Loading Animation */
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 3px solid #10b981;
+            width: 24px;
+            height: 24px;
+            -webkit-animation: spin 1s linear infinite;
+            animation: spin 1s linear infinite;
+        }
+        .dark .loader {
+            border: 3px solid #334155;
+            border-top-color: #10b981;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Retain converter switch button styles */
+        .switch-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 3rem;
+            height: 3rem;
+            margin: -0.5rem auto 1rem auto;
+            cursor: pointer;
+            z-index: 10;
+            position: relative;
+        }
+        .switch-btn:hover {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 bg-slate-50 dark:bg-slate-950 text-gray-800 dark:text-slate-100 min-h-screen">
+
+    <!-- Global Header -->
+    <header class="max-w-7xl mx-auto mb-6 flex justify-between items-center bg-white dark:bg-slate-900 px-6 py-4 rounded-2xl shadow-md border border-gray-100 dark:border-slate-800/80">
+        <div class="flex items-center gap-3">
+            <span class="text-3xl">🫒</span>
+            <div>
+                <h1 class="text-xl md:text-2xl font-extrabold text-gray-900 dark:text-white tracking-tight">BLACK OLIVE GADGETS</h1>
+                <p class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold tracking-wider uppercase">Currency &amp; Ledger Terminal</p>
+            </div>
+        </div>
+        
+        <!-- Theme Toggle Button -->
+        <button id="theme-toggle" class="p-2.5 rounded-xl bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-slate-700 active:scale-95 shadow-sm border border-gray-200/50 dark:border-slate-700/50 flex items-center justify-center" title="Switch Theme">
+            <!-- Sun icon (shown in Dark mode) -->
+            <svg id="theme-sun" class="w-5 h-5 hidden text-amber-400" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 2.293a1 1 0 011.414 0l.707.707a1 1 0 01-1.414 1.414l-.707-.707a1 1 0 010-1.414zm4.172 4.172a1 1 0 010 1.414l-.707.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM11 16a1 1 0 11-2 0v-1a1 1 0 112 0v1zm4.556-4.556a1 1 0 010 1.414l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 0zm-10.607 0a1 1 0 011.414 0l.707.707a1 1 0 11-1.414 1.414l-.707-.707a1 1 0 010-1.414zM10 6a4 4 0 100 8 4 4 0 000-8z" clip-rule="evenodd"></path>
+            </svg>
+            <!-- Moon icon (shown in Light mode) -->
+            <svg id="theme-moon" class="w-5 h-5 text-slate-700" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+            </svg>
+        </button>
+    </header>
+
+    <!-- Interactive Database Config Setup Wizard (Hidden if config is present) -->
+    <div id="setup-wizard-modal" class="hidden fixed inset-0 bg-slate-900/80 backdrop-blur-md z-50 flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 rounded-2xl max-w-2xl w-full p-6 md:p-8 shadow-2xl space-y-6 my-8">
+            <div class="flex items-center gap-3 border-b border-gray-100 dark:border-slate-800/80 pb-4">
+                <span class="text-4xl">⚙️</span>
+                <div>
+                    <h2 class="text-xl md:text-2xl font-black text-gray-900 dark:text-white tracking-tight">Database Configuration Wizard</h2>
+                    <p class="text-xs text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-wider">Connect Your Personal Google Firebase Cloud</p>
+                </div>
+            </div>
+
+            <p class="text-sm text-gray-600 dark:text-slate-300 leading-relaxed">
+                Because you are running <strong>BLACK OLIVE GADGETS</strong> on your own device or hosting environment, you need to connect your own free Google Firebase database so your transactions sync across all your phones and computers.
+            </p>
+
+            <div class="bg-emerald-50/50 dark:bg-emerald-950/10 border border-emerald-100 dark:border-emerald-900/30 rounded-xl p-4 space-y-3">
+                <h3 class="text-sm font-bold text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
+                    <span>💡</span> How to get your free Cloud Database details:
+                </h3>
+                <ol class="list-decimal list-inside text-xs text-gray-600 dark:text-slate-300 space-y-2">
+                    <li>Go to <a href="https://console.firebase.google.com/" target="_blank" class="text-emerald-600 dark:text-emerald-400 underline font-semibold">Firebase Console</a> and click <strong>Create a project</strong>.</li>
+                    <li>Add a web app to your project to get your <strong>Firebase SDK configuration object</strong>.</li>
+                    <li>Ensure <strong>Firestore Database</strong> and <strong>Anonymous Authentication</strong> are turned on.</li>
+                    <li>Copy your config object and paste it below, or follow the instructions to insert it directly into the code.</li>
+                </ol>
+            </div>
+
+            <div class="space-y-3">
+                <label class="block text-sm font-bold text-gray-700 dark:text-slate-300">Paste Your Firebase Config Object Here:</label>
+                <textarea id="setup-config-input" rows="6" placeholder='{&#10;  "apiKey": "AIzaSy...",&#10;  "authDomain": "...",&#10;  "projectId": "...",&#10;  "storageBucket": "...",&#10;  "messagingSenderId": "...",&#10;  "appId": "..."&#10;}' class="w-full font-mono text-xs p-3 bg-gray-50 dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none text-gray-900 dark:text-white transition-shadow"></textarea>
+                <p id="setup-error-msg" class="hidden text-xs font-semibold text-red-500"></p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                <button id="setup-connect-btn" class="flex-1 bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600 text-white font-bold py-3 px-4 rounded-xl text-sm transition-colors shadow-md">
+                    Connect Database
+                </button>
+                <a href="#code-instruction" onclick="alert('Open your currency-converter.html file in any text editor, search for MY_LOCAL_FIREBASE_CONFIG near the top of the script tag, and paste your config there permanently!')" class="text-center sm:flex-initial border border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-800 font-bold py-3 px-4 rounded-xl text-sm transition-colors">
+                    How to Edit File Permanently
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Workspace Container -->
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left Column: Actions -->
+        <div class="lg:col-span-4 space-y-6">
+            
+            <!-- 1. The Converter Tool -->
+            <div class="bg-white dark:bg-slate-900 border border-transparent dark:border-slate-800/80 rounded-2xl shadow-lg p-6">
+                 <h2 class="text-lg font-bold text-gray-800 dark:text-slate-100 mb-4 flex items-center">
+                    <svg class="w-5 h-5 mr-2 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Live Converter
+                 </h2>
+                 
+                 <!-- Custom Exchange Rate Input -->
+                 <div class="flex items-center justify-between mb-6 bg-emerald-50/50 dark:bg-emerald-950/15 p-3 rounded-xl border border-emerald-100 dark:border-emerald-900/30">
+                    <label for="custom-rate" class="text-sm font-semibold text-gray-700 dark:text-emerald-300">Set Today's Rate:</label>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-gray-600 dark:text-emerald-400 text-sm font-medium">1 NGN =</span>
+                        <input type="text" inputmode="decimal" id="custom-rate" value="0.0095" class="w-28 px-2 py-1.5 text-right bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none font-bold text-gray-800 dark:text-slate-100 transition-shadow">
+                        <span class="text-gray-600 dark:text-emerald-400 text-sm font-medium">GHS</span>
+                    </div>
+                 </div>
+                 
+                 <div id="conversion-container">
+                    <!-- Source Currency -->
+                    <div class="relative mb-6">
+                        <label for="amount" class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1" id="from-label">Ghanaian Cedi (GHS)</label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 dark:text-slate-400 font-semibold pointer-events-none" id="from-symbol">₵</span>
+                            <input type="text" inputmode="decimal" id="amount" placeholder="0.00" value="1" class="w-full pl-10 pr-4 py-3 bg-white dark:bg-slate-800 border-2 border-gray-200 dark:border-slate-700 rounded-xl text-lg font-medium text-gray-800 dark:text-white outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/20 transition-all">
+                        </div>
+                    </div>
+
+                    <!-- Swap Button -->
+                    <div class="switch-btn shadow-sm border border-gray-100 dark:border-slate-800 bg-gray-50 dark:bg-slate-800 hover:bg-gray-100 dark:hover:bg-slate-700 text-gray-600 dark:text-slate-300 rounded-full" id="swap-btn" title="Swap currencies">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"></svg>
+                    </div>
+
+                    <!-- Target Currency -->
+                    <div class="relative mb-2">
+                        <label for="result" class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1" id="to-label">Nigerian Naira (NGN)</label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 dark:text-slate-400 font-semibold pointer-events-none" id="to-symbol">₦</span>
+                            <input type="text" id="result" placeholder="0.00" readonly class="w-full pl-10 pr-4 py-3 bg-gray-50 dark:bg-slate-800/40 border-2 border-gray-100 dark:border-slate-800 rounded-xl text-lg font-medium text-gray-800 dark:text-slate-200 cursor-not-allowed outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conversion Rate Info -->
+                <div class="text-center text-gray-500 dark:text-slate-400 text-sm mt-6 pt-4 border-t border-gray-100 dark:border-slate-800/60">
+                    <p id="rate-text" class="font-medium">1 GHS = Loading... NGN</p>
+                </div>
+            </div>
+
+            <!-- 2. The Form -->
+            <div class="bg-white dark:bg-slate-900 border border-transparent dark:border-slate-800/80 rounded-2xl shadow-lg p-6 relative overflow-hidden">
+                 
+                 <!-- Auth / Custom Status Overlay -->
+                 <div id="auth-overlay" class="absolute inset-0 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm z-20 flex flex-col items-center justify-center p-6 text-center">
+                     <div class="loader mb-3" id="auth-spinner"></div>
+                     <p class="text-sm font-semibold text-gray-700 dark:text-slate-300" id="auth-message">Connecting Database...</p>
+                     <div id="auth-help-container" class="hidden mt-4 w-full max-w-sm space-y-3">
+                         <div class="text-xs bg-red-50 dark:bg-red-950/20 text-red-700 dark:text-red-300 p-3 rounded-lg border border-red-200 dark:border-red-900/40 font-medium">
+                             Anonymous authentication is not enabled in your Google Firebase project!
+                         </div>
+                         <div class="text-left text-xs text-gray-600 dark:text-slate-300 space-y-2 bg-gray-50 dark:bg-slate-800 p-3 rounded-lg border border-gray-200 dark:border-slate-700">
+                             <span class="font-bold text-gray-800 dark:text-white block mb-1">How to fix this:</span>
+                             <ol class="list-decimal list-inside space-y-1">
+                                 <li>Open your <a href="https://console.firebase.google.com/" target="_blank" class="text-emerald-600 dark:text-emerald-400 underline font-semibold">Firebase Console</a>.</li>
+                                 <li>Go to <strong>Build</strong> &rarr; <strong>Authentication</strong>.</li>
+                                 <li>Click the <strong>Sign-in method</strong> tab.</li>
+                                 <li>Select <strong>Anonymous</strong>, click the switch to <strong>Enable</strong> it, and click <strong>Save</strong>.</li>
+                             </ol>
+                         </div>
+                         <div class="flex flex-col gap-2 pt-2">
+                             <button onclick="window.location.reload()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded-lg text-xs shadow-md transition-colors">
+                                 🔄 Try Reconnecting
+                             </button>
+                             <button id="auth-offline-btn" class="w-full border border-gray-300 dark:border-slate-700 hover:bg-gray-100 dark:hover:bg-slate-800 text-gray-700 dark:text-slate-300 font-bold py-2 rounded-lg text-xs transition-colors">
+                                 📲 Continue Offline (Save Locally)
+                             </button>
+                         </div>
+                     </div>
+                 </div>
+
+                 <h2 id="form-title" class="text-lg font-bold text-gray-800 dark:text-slate-100 mb-4 flex items-center">
+                    <svg class="w-5 h-5 mr-2 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    Log Transaction <span id="local-mode-indicator" class="hidden ml-2 text-xs bg-amber-100 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 font-bold px-2 py-0.5 rounded-full border border-amber-200 dark:border-amber-900/30">Offline</span>
+                 </h2>
+                 
+                 <form id="tx-form" class="space-y-4">
+                     <!-- Name / Number -->
+                     <div>
+                         <label class="block text-xs font-semibold text-gray-700 dark:text-slate-300 mb-1">Name / Customer No.</label>
+                         <input type="text" id="tx-name" placeholder="e.g. John Doe / 12345" required class="w-full px-3 py-2.5 bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none text-sm text-gray-900 dark:text-white transition-shadow">
+                     </div>
+                     
+                     <!-- Amounts -->
+                     <div>
+                         <label class="block text-xs font-semibold text-gray-700 dark:text-slate-300 mb-1">Naira (₦)</label>
+                         <input type="text" inputmode="decimal" id="form-naira" class="w-full px-3 py-2.5 bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-bold text-gray-700 dark:text-slate-200 transition-shadow">
+                     </div>
+                     
+                     <div class="grid grid-cols-3 gap-3">
+                         <div>
+                             <label class="block text-xs font-semibold text-gray-700 dark:text-slate-300 mb-1">Cash (₵)</label>
+                             <input type="text" inputmode="decimal" id="form-cash" class="w-full px-3 py-2.5 bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-bold text-gray-700 dark:text-slate-200 transition-shadow">
+                         </div>
+                         <div>
+                             <label class="block text-xs font-semibold text-gray-700 dark:text-slate-300 mb-1">Digital Money 1 (₵)</label>
+                             <input type="text" inputmode="decimal" id="tx-momo" placeholder="0.00" class="w-full px-3 py-2.5 bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-bold text-gray-700 dark:text-slate-200 transition-shadow">
+                         </div>
+                         <div>
+                             <label class="block text-xs font-semibold text-gray-700 dark:text-slate-300 mb-1">Digital Money 2 (₵)</label>
+                             <input type="text" inputmode="decimal" id="tx-momo-2" placeholder="0.00" class="w-full px-3 py-2.5 bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-bold text-gray-700 dark:text-slate-200 transition-shadow">
+                         </div>
+                     </div>
+
+                     <!-- Bank Details -->
+                     <div>
+                         <label class="block text-xs font-semibold text-gray-700 dark:text-slate-300 mb-1">Bank</label>
+                         <input type="text" id="tx-bank" placeholder="e.g. UBA / Zenith Bank" class="w-full px-3 py-2.5 bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none text-sm text-gray-900 dark:text-white transition-shadow">
+                     </div>
+
+                     <!-- Status -->
+                     <div>
+                         <label class="block text-xs font-semibold text-gray-700 dark:text-slate-300 mb-1">Status</label>
+                         <select id="tx-status" class="w-full px-3 py-2.5 border border-gray-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none text-sm bg-white dark:bg-slate-800 text-gray-900 dark:text-white cursor-pointer transition-shadow">
+                             <option value="Completed">Completed</option>
+                             <option value="Pending">Pending</option>
+                             <option value="Failed">Failed</option>
+                         </select>
+                     </div>
+
+                     <div class="flex gap-2 mt-2">
+                         <button type="submit" id="form-submit-btn" class="flex-1 bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600 text-white font-semibold py-3 rounded-lg transition-colors text-sm shadow-md hover:shadow-lg">
+                             Save to Database
+                         </button>
+                         <button type="button" id="cancel-edit-btn" class="hidden flex-1 bg-gray-200 hover:bg-gray-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-gray-700 dark:text-gray-200 font-semibold py-3 rounded-lg transition-colors text-sm shadow-md">
+                             Cancel
+                         </button>
+                     </div>
+                 </form>
+            </div>
+        </div>
+
+        <!-- Right Column: Transactions Board -->
+        <div class="lg:col-span-8">
+            <div class="bg-white dark:bg-slate-900 border border-transparent dark:border-slate-800/80 rounded-2xl shadow-lg p-6 h-full flex flex-col min-h-[500px]">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
+                    <div>
+                        <div class="flex items-center gap-3">
+                            <h2 class="text-xl font-bold text-gray-800 dark:text-slate-100">Daily Transactions</h2>
+                            <span id="tx-count" class="bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-slate-300 text-xs font-bold px-3 py-1.5 rounded-full shadow-inner border border-gray-200 dark:border-slate-700">0 Records</span>
+                        </div>
+                        <p class="text-sm text-gray-500 dark:text-slate-400 mt-1">Your securely saved records.</p>
+                    </div>
+                    <div class="relative w-full sm:w-64">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        </span>
+                        <input type="text" id="tx-search" placeholder="Search name, bank or amount..." class="w-full pl-10 pr-4 py-2 border border-gray-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-shadow bg-gray-50 dark:bg-slate-800 text-gray-900 dark:text-white">
+                    </div>
+                </div>
+                
+                <div class="overflow-x-auto flex-1 border border-gray-100 dark:border-slate-800/80 rounded-xl">
+                    <table class="w-full text-left border-collapse min-w-[850px]">
+                        <thead class="bg-gray-50/80 dark:bg-slate-800/50">
+                            <tr class="text-xs uppercase tracking-wider text-gray-500 dark:text-slate-400 border-b border-gray-200 dark:border-slate-800">
+                                <th class="py-4 px-4 font-semibold">Date & Time</th>
+                                <th class="py-4 px-4 font-semibold">Name / No.</th>
+                                <th class="py-4 px-4 font-semibold">Naira (₦)</th>
+                                <th class="py-4 px-4 font-semibold">Cash (₵)</th>
+                                <th class="py-4 px-4 font-semibold">Digital Money 1 (₵)</th>
+                                <th class="py-4 px-4 font-semibold">Digital Money 2 (₵)</th>
+                                <th class="py-4 px-4 font-semibold">Bank</th>
+                                <th class="py-4 px-4 font-semibold">Status</th>
+                                <th class="py-4 px-4 font-semibold text-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tx-tbody" class="text-sm divide-y divide-gray-100 dark:divide-slate-800/60 bg-white dark:bg-slate-900">
+                            <tr><td colspan="9" class="py-12 text-center text-gray-400 dark:text-slate-500 font-medium">Waiting for database connection...</td></tr>
+                        </tbody>
+                        <tfoot id="tx-tfoot" class="bg-emerald-50/60 dark:bg-emerald-950/15 border-t-2 border-emerald-200 dark:border-emerald-800/80 font-bold text-gray-800 dark:text-slate-200">
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script type="module">
+        // Import Firebase modules
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, setDoc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // =========================================================================
+        // 🛠️ PERSONAL FIREBASE CONFIGURATION (FOR LOCAL / NETLIFY DEPLOYMENTS)
+        // If you are running this app on your computer, paste your config object here:
+        // =========================================================================
+        const MY_LOCAL_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyAxyzHJKSyw67KmyZ52h94Jbf1cJ4FibDg",
+            authDomain: "black-olive-2a747.firebaseapp.com",
+            projectId: "black-olive-2a747",
+            storageBucket: "black-olive-2a747.firebasestorage.app",
+            messagingSenderId: "448707585583",
+            appId: "1:448707585583:web:c43976b8454601f5b4c8da",
+            measurementId: "G-6XBB774J83"
+        };
+        // =========================================================================
+
+        // Environment Setup
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'black-olive-gadgets';
+        
+        // Attempt to load from custom local storage configuration first, then code variables, then workspace injects
+        let savedConfigRaw = localStorage.getItem('__black_olive_firebase_config');
+        let firebaseConfig = null;
+
+        if (savedConfigRaw) {
+            try {
+                firebaseConfig = JSON.parse(savedConfigRaw);
+            } catch(e) {
+                console.error("Failed to parse saved config from storage");
+            }
+        }
+
+        if (!firebaseConfig) {
+            firebaseConfig = MY_LOCAL_FIREBASE_CONFIG || (typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null);
+        }
+
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let db, auth, userId;
+        let allTransactions = []; // Holds all records for filtering
+        let currentTheme = 'light';
+        let editingTxId = null; // Track transaction being edited
+        let isOfflineMode = false; // Flag for fallback local-storage usage
+        
+        // --- Converter Configuration & State ---
+        let EXCHANGE_RATE_NGN_TO_GHS = 0.0095; 
+        let isGhsToNgn = true;
+        let currentGhs = 1;
+        let currentNgn = 105.26;
+
+        // --- DOM Elements ---
+        const amountInput = document.getElementById('amount');
+        const resultInput = document.getElementById('result');
+        const swapBtn = document.getElementById('swap-btn');
+        const fromLabel = document.getElementById('from-label');
+        const toLabel = document.getElementById('to-label');
+        const fromSymbol = document.getElementById('from-symbol');
+        const toSymbol = document.getElementById('to-symbol');
+        const rateText = document.getElementById('rate-text');
+        const customRateInput = document.getElementById('custom-rate');
+        
+        const formCash = document.getElementById('form-cash');
+        const formNaira = document.getElementById('form-naira');
+        const txMomo = document.getElementById('tx-momo');
+        const txMomo2 = document.getElementById('tx-momo-2');
+        const txForm = document.getElementById('tx-form');
+        const txTbody = document.getElementById('tx-tbody');
+        const txTfoot = document.getElementById('tx-tfoot');
+        const txCount = document.getElementById('tx-count');
+        
+        const authOverlay = document.getElementById('auth-overlay');
+        const authSpinner = document.getElementById('auth-spinner');
+        const authMessage = document.getElementById('auth-message');
+        const authHelpContainer = document.getElementById('auth-help-container');
+        const authOfflineBtn = document.getElementById('auth-offline-btn');
+        const localModeIndicator = document.getElementById('local-mode-indicator');
+        const searchInput = document.getElementById('tx-search');
+
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeSunIcon = document.getElementById('theme-sun');
+        const themeMoonIcon = document.getElementById('theme-moon');
+
+        const setupWizardModal = document.getElementById('setup-wizard-modal');
+        const setupConfigInput = document.getElementById('setup-config-input');
+        const setupConnectBtn = document.getElementById('setup-connect-btn');
+        const setupErrorMsg = document.getElementById('setup-error-msg');
+
+        // --- Helper Functions for Formatting ---
+        function formatNumber(num) {
+            if (isNaN(num) || num === null) return "0.00";
+            return Number(num).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        // Parse a standard comma-formatted string back to pure float values safely
+        function parseNumber(str) {
+            if (typeof str === 'number') return str;
+            if (!str) return 0;
+            return parseFloat(str.toString().replace(/,/g, '')) || 0;
+        }
+
+        // Apply visual updates based on current state parameters
+        function calculateConversion() {
+            const amount = parseNumber(amountInput.value);
+            
+            if (isNaN(amount) || amount < 0 || amountInput.value.trim() === '') {
+                resultInput.value = '';
+                formCash.value = '';
+                formNaira.value = '';
+                return;
+            }
+
+            let convertedAmount;
+            if (isGhsToNgn) {
+                // Converting GHS to NGN using the NGN->GHS rate
+                convertedAmount = amount / EXCHANGE_RATE_NGN_TO_GHS;
+                currentGhs = amount;
+                currentNgn = convertedAmount;
+            } else {
+                // Converting NGN to GHS
+                convertedAmount = amount * EXCHANGE_RATE_NGN_TO_GHS;
+                currentNgn = amount;
+                currentGhs = convertedAmount;
+            }
+
+            // Update Converter UI with commas
+            resultInput.value = formatNumber(convertedAmount);
+            
+            // Sync values to the Transaction Form with commas
+            formCash.value = formatNumber(currentGhs);
+            formNaira.value = formatNumber(currentNgn);
+        }
+
+        function updateUI() {
+            const reverseRate = 1 / EXCHANGE_RATE_NGN_TO_GHS;
+            if (isGhsToNgn) {
+                fromLabel.textContent = 'Ghanaian Cedi (GHS)';
+                toLabel.textContent = 'Nigerian Naira (NGN)';
+                fromSymbol.textContent = '₵';
+                toSymbol.textContent = '₦';
+                rateText.textContent = `1 GHS = ${reverseRate.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} NGN`;
+            } else {
+                fromLabel.textContent = 'Nigerian Naira (NGN)';
+                toLabel.textContent = 'Ghanaian Cedi (GHS)';
+                fromSymbol.textContent = '₦';
+                toSymbol.textContent = '₵';
+                rateText.textContent = `1 NGN = ${EXCHANGE_RATE_NGN_TO_GHS.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 5 })} GHS`;
+            }
+            calculateConversion();
+        }
+
+        function swapCurrencies() {
+            isGhsToNgn = !isGhsToNgn;
+            const currentResult = resultInput.value;
+            if (currentResult) {
+                 amountInput.value = currentResult;
+            }
+            updateUI();
+        }
+
+        // Attach converter listeners
+        amountInput.addEventListener('input', calculateConversion);
+
+        // Custom rate listener
+        customRateInput.addEventListener('input', (e) => {
+            const newRate = parseNumber(e.target.value);
+            if (newRate > 0) {
+                EXCHANGE_RATE_NGN_TO_GHS = newRate;
+                updateUI();
+            }
+        });
+
+        // Format editable inputs when user clicks away
+        const formatInputOnBlur = (e) => {
+            if (e.target.value.trim() !== '') {
+                if (e.target.id === 'custom-rate') {
+                    // Allow more decimal places for the rate since it can be very small
+                    const val = parseNumber(e.target.value);
+                    e.target.value = val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 5 });
+                } else {
+                    e.target.value = formatNumber(parseNumber(e.target.value));
+                }
+            }
+        };
+        amountInput.addEventListener('blur', formatInputOnBlur);
+        formCash.addEventListener('blur', formatInputOnBlur);
+        formNaira.addEventListener('blur', formatInputOnBlur);
+        txMomo.addEventListener('blur', formatInputOnBlur);
+        txMomo2.addEventListener('blur', formatInputOnBlur);
+        customRateInput.addEventListener('blur', formatInputOnBlur);
+
+        swapBtn.addEventListener('click', () => {
+            swapBtn.style.transform = 'rotate(180deg) scale(0.9)';
+            setTimeout(() => {
+                swapBtn.style.transform = 'rotate(0deg) scale(1)';
+                swapCurrencies();
+            }, 150);
+        });
+        amountInput.addEventListener('keydown', (e) => {
+            if (e.key === '-' || e.key === 'e') e.preventDefault();
+        });
+
+        async function initFirebase() {
+            if (!firebaseConfig) {
+                // Show custom setup wizard so the user is guided instead of hitting a wall
+                setupWizardModal.classList.remove('hidden');
+                authOverlay.innerHTML = `
+                    <button onclick="document.getElementById('setup-wizard-modal').classList.remove('hidden')" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm shadow-md">
+                        ⚙️ Click Here to Configure Database
+                    </button>
+                `;
+                txTbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-amber-500 font-medium">Please configure your cloud database to load your transactions.</td></tr>`;
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                // Ensure strict Auth before querying
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    try {
+                        await signInAnonymously(auth);
+                    } catch (authError) {
+                        // Handle anonymous authorization disabled error (auth/configuration-not-found)
+                        if (authError.code === 'auth/configuration-not-found' || authError.message.includes('configuration-not-found')) {
+                            showAuthFailedInstructions();
+                            throw authError; // bubble up to outer catch where it is handled without logging a scary console.error
+                        }
+                        throw authError;
+                    }
+                }
+                userId = auth.currentUser.uid;
+                
+                // Hide loading overlays and setup modals once authenticated
+                authOverlay.style.opacity = '0';
+                setTimeout(() => authOverlay.style.display = 'none', 300);
+                setupWizardModal.classList.add('hidden');
+
+                // Load Theme Preferences from DB
+                loadThemePreference();
+
+                // Load Data
+                loadTransactions();
+            } catch (error) {
+                if (error.code === 'auth/configuration-not-found' || error.message.includes('configuration-not-found')) {
+                    // Log a helpful warning instead of a block level critical console.error
+                    console.warn("Firebase Auth Configuration mismatch: Anonymous authentication is not enabled on this project.");
+                    showAuthFailedInstructions();
+                } else {
+                    console.error("Firebase init error:", error);
+                    authOverlay.innerHTML = `<p class="text-red-500 font-medium">Connection Failed</p><p class="text-xs text-gray-500 mt-2">${error.message}</p>`;
+                    txTbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-red-500">Failed to connect to the cloud database. Verify your configuration credentials.</td></tr>`;
+                }
+            }
+        }
+
+        // Show configuration guidelines on auth configuration block failure
+        function showAuthFailedInstructions() {
+            authSpinner.classList.add('hidden');
+            authMessage.innerHTML = `<span class="text-red-500 font-bold text-base">Configuration Needed</span>`;
+            authHelpContainer.classList.remove('hidden');
+        }
+
+        // Activate offline fallback mechanism
+        function activateOfflineMode() {
+            isOfflineMode = true;
+            localModeIndicator.classList.remove('hidden');
+            document.getElementById('form-submit-btn').textContent = 'Save Locally';
+            
+            // Fade out the overlay
+            authOverlay.style.opacity = '0';
+            setTimeout(() => authOverlay.style.display = 'none', 300);
+            
+            // Load offline entries from localStorage
+            loadLocalTransactions();
+        }
+
+        authOfflineBtn.addEventListener('click', activateOfflineMode);
+
+        // --- Custom setup UI events ---
+        setupConnectBtn.addEventListener('click', () => {
+            setupErrorMsg.classList.add('hidden');
+            const inputVal = setupConfigInput.value.trim();
+
+            if (!inputVal) {
+                setupErrorMsg.textContent = "Please enter your Firebase Configuration code.";
+                setupErrorMsg.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                let configObject;
+                
+                // Attempt to parse raw JSON or extract JS object properties
+                if (inputVal.startsWith('{') && inputVal.endsWith('}')) {
+                    configObject = JSON.parse(inputVal);
+                } else {
+                    // Quick JS evaluation wrapper if they copied raw JS code block
+                    const evalString = `(${inputVal})`;
+                    configObject = eval(evalString);
+                }
+
+                if (configObject && configObject.apiKey && configObject.projectId) {
+                    // Save to local storage for quick tests
+                    localStorage.setItem('__black_olive_firebase_config', JSON.stringify(configObject));
+                    firebaseConfig = configObject;
+                    setupWizardModal.classList.add('hidden');
+                    authOverlay.innerHTML = `
+                        <div class="loader mb-3" id="auth-spinner"></div>
+                        <p class="text-sm font-semibold text-gray-700 dark:text-slate-300" id="auth-message">Connecting Database...</p>
+                        <div id="auth-help-container" class="hidden mt-4 w-full max-w-sm space-y-3"></div>
+                    `;
+                    // Re-bind overlay elements because innerHTML rewrites them
+                    rebindOverlayElements();
+                    authOverlay.style.display = 'flex';
+                    authOverlay.style.opacity = '1';
+                    initFirebase();
+                } else {
+                    throw new Error("Missing vital properties.");
+                }
+
+            } catch(err) {
+                setupErrorMsg.textContent = "Invalid format! Ensure you copy the entire config object starting with { and ending with }.";
+                setupErrorMsg.classList.remove('hidden');
+            }
+        });
+
+        function rebindOverlayElements() {
+            setTimeout(() => {
+                const newOfflineBtn = document.getElementById('auth-offline-btn');
+                if (newOfflineBtn) {
+                    newOfflineBtn.addEventListener('click', activateOfflineMode);
+                }
+            }, 50);
+        }
+
+        // --- Dark/Light Mode Theme Management ---
+        function applyTheme(theme) {
+            currentTheme = theme;
+            const html = document.documentElement;
+            
+            if (theme === 'dark') {
+                html.classList.add('dark');
+                themeSunIcon.classList.remove('hidden');
+                themeMoonIcon.classList.add('hidden');
+            } else {
+                html.classList.remove('dark');
+                themeSunIcon.classList.add('hidden');
+                themeMoonIcon.classList.remove('hidden');
+            }
+        }
+
+        async function toggleTheme() {
+            const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            applyTheme(nextTheme);
+            
+            // Save selection
+            if (!isOfflineMode && db && userId) {
+                try {
+                    const prefRef = doc(db, 'artifacts', appId, 'users', userId, 'preferences', 'theme');
+                    await setDoc(prefRef, { mode: nextTheme });
+                } catch (e) {
+                    console.error("Could not persist theme preference:", e);
+                }
+            } else {
+                localStorage.setItem('__black_olive_theme_preference', nextTheme);
+            }
+        }
+
+        async function loadThemePreference() {
+            // Default to system preference first
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            let theme = prefersDark ? 'dark' : 'light';
+
+            if (!isOfflineMode && db && userId) {
+                try {
+                    const prefRef = doc(db, 'artifacts', appId, 'users', userId, 'preferences', 'theme');
+                    const snap = await getDoc(prefRef);
+                    if (snap.exists() && snap.data().mode) {
+                        theme = snap.data().mode;
+                    }
+                } catch (e) {
+                    console.warn("Could not load user theme preference, defaulting to system scheme.", e);
+                }
+            } else {
+                const localPref = localStorage.getItem('__black_olive_theme_preference');
+                if (localPref) theme = localPref;
+            }
+            applyTheme(theme);
+        }
+
+        // Attach theme toggling event
+        themeToggleBtn.addEventListener('click', toggleTheme);
+
+        // --- Load Cloud Transactions ---
+        function loadTransactions() {
+            if (!userId) return;
+            
+            // Strict secure path for private user data
+            const txRef = collection(db, 'artifacts', appId, 'users', userId, 'transactions');
+            
+            // Real-time listener
+            onSnapshot(txRef, (snapshot) => {
+                allTransactions = [];
+                snapshot.forEach(doc => {
+                    allTransactions.push({ id: doc.id, ...doc.data() });
+                });
+
+                // Sort descending (newest first) in memory
+                allTransactions.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+                
+                renderTable();
+            }, (error) => {
+                console.error("Database listen error:", error);
+            });
+        }
+
+        // --- Load Local Fallback Transactions ---
+        function loadLocalTransactions() {
+            try {
+                const rawLocal = localStorage.getItem('__black_olive_local_transactions');
+                allTransactions = rawLocal ? JSON.parse(rawLocal) : [];
+                allTransactions.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            } catch (e) {
+                console.error("Failed to parse local transactions storage.", e);
+                allTransactions = [];
+            }
+            renderTable();
+        }
+
+        // --- Save Local Fallback Transactions ---
+        function saveLocalTransactions() {
+            localStorage.setItem('__black_olive_local_transactions', JSON.stringify(allTransactions));
+            renderTable();
+        }
+
+        async function handleSaveTransaction(e) {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('form-submit-btn');
+            submitBtn.disabled = true;
+            const originalText = submitBtn.textContent;
+            submitBtn.innerHTML = `<span class="loader w-4 h-4 inline-block border-2 border-white border-t-transparent mr-2"></span> ${editingTxId ? 'Updating...' : 'Saving...'}`;
+
+            const txData = {
+                nameOrNumber: document.getElementById('tx-name').value,
+                cashAmount: parseNumber(formCash.value),
+                digitalAmount: parseNumber(txMomo.value),
+                digitalAmount2: parseNumber(txMomo2.value),
+                nairaAmount: parseNumber(formNaira.value),
+                bank: document.getElementById('tx-bank').value,
+                status: document.getElementById('tx-status').value,
+                timestamp: editingTxId 
+                    ? (allTransactions.find(t => t.id === editingTxId)?.timestamp || new Date().toISOString())
+                    : new Date().toISOString()
+            };
+
+            try {
+                if (isOfflineMode) {
+                    if (editingTxId) {
+                        const index = allTransactions.findIndex(t => t.id === editingTxId);
+                        if (index !== -1) {
+                            allTransactions[index] = { ...txData, id: editingTxId };
+                        }
+                    } else {
+                        txData.id = "local-" + Date.now();
+                        allTransactions.push(txData);
+                    }
+                    saveLocalTransactions();
+                    window.cancelEdit();
+                } else {
+                    if (!userId) return;
+                    if (editingTxId) {
+                        const txRef = doc(db, 'artifacts', appId, 'users', userId, 'transactions', editingTxId);
+                        await updateDoc(txRef, txData);
+                        window.cancelEdit();
+                    } else {
+                        const txRef = collection(db, 'artifacts', appId, 'users', userId, 'transactions');
+                        await addDoc(txRef, txData);
+                    }
+                }
+
+                // Reset inputs safely, retaining calculated state
+                document.getElementById('tx-name').value = '';
+                txMomo.value = '';
+                txMomo2.value = '';
+                document.getElementById('tx-bank').value = '';
+                document.getElementById('tx-status').value = 'Completed';
+                
+            } catch (error) {
+                console.error("Save error:", error);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+            }
+        }
+
+        // Global edit function for inline table HTML
+        window.editTransaction = (id) => {
+            const tx = allTransactions.find(t => t.id === id);
+            if (!tx) return;
+
+            editingTxId = id;
+            
+            // Populate fields with safe fallback formatting
+            document.getElementById('tx-name').value = tx.nameOrNumber || '';
+            formCash.value = formatNumber(tx.cashAmount !== undefined ? tx.cashAmount : (tx.cedisAmount || 0));
+            formNaira.value = formatNumber(tx.nairaAmount || 0);
+            txMomo.value = formatNumber(tx.digitalAmount !== undefined ? tx.digitalAmount : (tx.momo || 0));
+            txMomo2.value = formatNumber(tx.digitalAmount2 || 0);
+            document.getElementById('tx-bank').value = tx.bank || '';
+            document.getElementById('tx-status').value = tx.status || 'Completed';
+
+            // Change Form Header & Buttons to reflect Edit Mode
+            document.getElementById('form-title').innerHTML = `
+                <svg class="w-5 h-5 mr-2 text-amber-500 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                Edit Transaction ${isOfflineMode ? '<span class="ml-2 text-xs bg-amber-100 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 font-bold px-2 py-0.5 rounded-full border border-amber-200 dark:border-amber-900/30">Offline</span>' : ''}
+            `;
+            document.getElementById('form-submit-btn').textContent = isOfflineMode ? 'Update Locally' : 'Update Transaction';
+            document.getElementById('cancel-edit-btn').classList.remove('hidden');
+
+            // Scroll the user back to the form
+            document.getElementById('tx-form').scrollIntoView({ behavior: 'smooth' });
+        };
+
+        // Reset/Cancel edit mode
+        window.cancelEdit = () => {
+            editingTxId = null;
+            txForm.reset();
+
+            // Clear amounts manually
+            formCash.value = '';
+            formNaira.value = '';
+            txMomo.value = '';
+            txMomo2.value = '';
+
+            // Restore Form Header & Buttons
+            document.getElementById('form-title').innerHTML = `
+                <svg class="w-5 h-5 mr-2 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                Log Transaction ${isOfflineMode ? '<span class="ml-2 text-xs bg-amber-100 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 font-bold px-2 py-0.5 rounded-full border border-amber-200 dark:border-amber-900/30">Offline</span>' : ''}
+            `;
+            document.getElementById('form-submit-btn').textContent = isOfflineMode ? 'Save Locally' : 'Save to Database';
+            document.getElementById('cancel-edit-btn').classList.add('hidden');
+        };
+
+        // Global delete function for inline table HTML
+        window.deleteTransaction = async (id) => {
+            if (editingTxId === id) {
+                window.cancelEdit(); // Cancel editing if the document is being deleted
+            }
+            
+            const btn = document.getElementById(`del-btn-${id}`);
+            if (btn) btn.innerHTML = '<span class="loader w-4 h-4 inline-block border-2 border-red-500 border-t-transparent"></span>';
+            
+            try {
+                if (isOfflineMode) {
+                    allTransactions = allTransactions.filter(t => t.id !== id);
+                    saveLocalTransactions();
+                } else {
+                    if (!userId) return;
+                    await deleteDoc(doc(db, 'artifacts', appId, 'users', userId, 'transactions', id));
+                }
+            } catch (error) {
+                console.error("Delete error:", error);
+                if (btn) btn.innerHTML = 'Error';
+            }
+        };
+
+        function renderTable() {
+            const searchTerm = (searchInput.value || '').toLowerCase().trim();
+            let filteredTransactions = allTransactions;
+
+            if (searchTerm) {
+                filteredTransactions = allTransactions.filter(tx => {
+                    const searchString = `
+                        ${tx.nameOrNumber || ''} 
+                        ${tx.bank || ''} 
+                        ${tx.status || ''}
+                        ${tx.nairaAmount || ''}
+                        ${tx.cashAmount !== undefined ? tx.cashAmount : (tx.cedisAmount || '')}
+                        ${tx.digitalAmount || tx.momo || ''}
+                        ${tx.digitalAmount2 || ''}
+                    `.toLowerCase();
+                    return searchString.includes(searchTerm);
+                });
+            }
+
+            txCount.textContent = `${filteredTransactions.length} Record${filteredTransactions.length !== 1 ? 's' : ''}`;
+            
+            if (filteredTransactions.length === 0) {
+                const message = searchTerm ? 'No transactions found matching your search.' : 'No transactions found. Log one to get started.';
+                txTbody.innerHTML = `<tr><td colspan="9" class="py-12 text-center text-gray-400 dark:text-slate-500 font-medium bg-gray-50/50 dark:bg-slate-900/50">${message}</td></tr>`;
+                txTfoot.innerHTML = '';
+                return;
+            }
+
+            let totalNaira = 0;
+            let totalCash = 0;
+            let totalDigital = 0;
+            let totalDigital2 = 0;
+
+            txTbody.innerHTML = filteredTransactions.map(tx => {
+                const date = new Date(tx.timestamp);
+                const timeStr = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                const dateStr = date.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
+                
+                // Backwards compatibility for old records
+                const cAmount = tx.cashAmount !== undefined ? tx.cashAmount : (tx.cedisAmount || 0);
+                const dAmount = tx.digitalAmount !== undefined ? tx.digitalAmount : 0;
+                const dAmount2 = tx.digitalAmount2 !== undefined ? tx.digitalAmount2 : 0;
+                
+                // Sum up valid transactions (Excluding 'Failed' records for accurate accounting)
+                if (tx.status !== 'Failed') {
+                    totalNaira += parseNumber(tx.nairaAmount);
+                    totalCash += parseNumber(cAmount);
+                    totalDigital += parseNumber(dAmount);
+                    totalDigital2 += parseNumber(dAmount2);
+                }
+
+                let digitalStr = '-';
+                if (tx.digitalAmount !== undefined) {
+                    digitalStr = tx.digitalAmount > 0 ? `₵${formatNumber(tx.digitalAmount)}` : '-';
+                } else if (tx.momo) {
+                    digitalStr = escapeHTML(tx.momo);
+                }
+
+                let digitalStr2 = '-';
+                if (tx.digitalAmount2 !== undefined) {
+                    digitalStr2 = tx.digitalAmount2 > 0 ? `₵${formatNumber(tx.digitalAmount2)}` : '-';
+                }
+
+                return `
+                    <tr class="hover:bg-emerald-50/30 dark:hover:bg-emerald-950/15 transition-colors duration-150">
+                        <td class="py-3 px-4 whitespace-nowrap">
+                            <div class="text-gray-800 dark:text-slate-200 font-bold">${timeStr}</div>
+                            <div class="text-xs text-gray-500 dark:text-slate-400 font-medium">${dateStr}</div>
+                        </td>
+                        <td class="py-3 px-4 text-gray-800 dark:text-slate-200 font-semibold text-ellipsis overflow-hidden max-w-[150px]">${escapeHTML(tx.nameOrNumber)}</td>
+                        <td class="py-3 px-4 font-bold text-gray-800 dark:text-white">₦${formatNumber(tx.nairaAmount || 0)}</td>
+                        <td class="py-3 px-4 font-bold text-gray-800 dark:text-white">₵${formatNumber(cAmount)}</td>
+                        <td class="py-3 px-4 text-gray-800 dark:text-slate-200 font-bold">${digitalStr}</td>
+                        <td class="py-3 px-4 text-gray-800 dark:text-slate-200 font-bold">${digitalStr2}</td>
+                        <td class="py-3 px-4 text-gray-600 dark:text-slate-300 text-sm font-medium">${escapeHTML(tx.bank || '-')}</td>
+                        <td class="py-3 px-4">
+                            <span class="px-2.5 py-1 rounded-full text-xs font-bold status-${tx.status}">${tx.status}</span>
+                        </td>
+                        <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
+                            <button id="edit-btn-${tx.id}" onclick="editTransaction('${tx.id}')" class="text-amber-500 hover:text-amber-600 dark:text-amber-400 dark:hover:text-amber-300 p-1.5 rounded-lg hover:bg-amber-50 dark:hover:bg-amber-950/30 transition-colors" title="Edit">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                            </button>
+                            <button id="del-btn-${tx.id}" onclick="deleteTransaction('${tx.id}')" class="text-red-400 hover:text-red-600 dark:text-red-500 dark:hover:text-red-400 p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors" title="Delete">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Render the totals row
+            txTfoot.innerHTML = `
+                <tr class="border-t border-emerald-200 dark:border-emerald-800/80">
+                    <td colspan="2" class="py-4 px-4 text-right uppercase tracking-wider text-xs text-emerald-800 dark:text-emerald-400 font-extrabold">Total (Excl. Failed):</td>
+                    <td class="py-4 px-4 text-emerald-700 dark:text-emerald-300 text-base font-extrabold">₦${formatNumber(totalNaira)}</td>
+                    <td class="py-4 px-4 text-emerald-700 dark:text-emerald-300 text-base font-extrabold">₵${formatNumber(totalCash)}</td>
+                    <td class="py-4 px-4 text-emerald-700 dark:text-emerald-300 text-base font-extrabold">₵${formatNumber(totalDigital)}</td>
+                    <td class="py-4 px-4 text-emerald-700 dark:text-emerald-300 text-base font-extrabold">₵${formatNumber(totalDigital2)}</td>
+                    <td colspan="3"></td>
+                </tr>
+            `;
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag));
+        }
+
+        // --- Initialization ---
+        txForm.addEventListener('submit', handleSaveTransaction);
+        document.getElementById('cancel-edit-btn').addEventListener('click', window.cancelEdit);
+        searchInput.addEventListener('input', renderTable);
+        
+        // Match default/initial style instantly during bootstrap
+        applyTheme(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        
+        updateUI(); // Set initial converter values
+        initFirebase(); // Connect to Database
+    </script>
+</body>
+</html>
